@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yo'l — avtosalon</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url("./fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url("./fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url("./fonts/inter-latin-600-normal.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#0C0E11;color:#E8EAED;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-1px}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:40px;padding:24px 0;border-bottom:1px solid #1C2027}
+.logo{font-size:22px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.logo i{font-style:normal;color:#D62828}
+nav{display:flex;gap:28px;font-size:15px;color:#8C949E;flex:1}
+.btn{display:inline-block;background:#D62828;color:#fff;padding:13px 26px;font-size:15px;font-weight:500}
+.btn-line{border:1px solid #2A2F38;padding:13px 26px;font-size:15px;color:#E8EAED}
+.hero{padding:80px 0 60px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:64px;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:#D62828}
+.hero p{color:#8C949E;font-size:18px;max-width:420px;margin-bottom:32px}
+.shape{aspect-ratio:16/10;background:#13161B;border:1px solid #1C2027;position:relative;overflow:hidden}
+.shape::before{content:"";position:absolute;left:8%;right:8%;bottom:28%;height:24%;background:#242A33;border-radius:40px 60px 10px 10px}
+.shape::after{content:"";position:absolute;left:22%;right:22%;bottom:44%;height:20%;background:#2E3540;border-radius:40px 40px 0 0}
+.wheels{position:absolute;bottom:22%;left:0;right:0;display:flex;justify-content:space-between;padding:0 18%}
+.wheels span{width:52px;height:52px;border-radius:50%;background:#0C0E11;border:5px solid #343C47}
+.filters{display:flex;gap:10px;flex-wrap:wrap;padding:26px 0;border-top:1px solid #1C2027;border-bottom:1px solid #1C2027;margin-bottom:60px}
+.f{border:1px solid #2A2F38;padding:9px 18px;font-size:14px;color:#8C949E}
+.f.on{background:#D62828;border-color:#D62828;color:#fff}
+section{padding-bottom:76px}
+.hh{display:flex;align-items:flex-end;gap:24px;margin-bottom:34px}
+.hh h2{font-size:40px;flex:1}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.car{background:#13161B;border:1px solid #1C2027}
+.car .ph{height:190px;background:#1B1F26;position:relative}
+.car .ph::after{content:"";position:absolute;left:14%;right:14%;top:40%;height:30%;background:#2A3039;border-radius:30px 44px 8px 8px}
+.car .b{padding:20px 22px 24px}
+.car h3{font-size:20px;margin-bottom:6px}
+.car .sp{font-size:14px;color:#8C949E;margin-bottom:16px}
+.car .pr{display:flex;align-items:center}
+.car .pr b{font-size:19px;font-weight:600}
+.car .pr span{margin-left:auto;font-size:13px;color:#D62828}
+.calc{background:#13161B;border:1px solid #1C2027;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.calc h2{font-size:36px;margin-bottom:12px}
+.calc p{color:#8C949E;margin-bottom:26px}
+.bar{height:6px;background:#242A33;position:relative;margin:26px 0 10px}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:42%;background:#D62828}
+.bar b{position:absolute;left:42%;top:-7px;width:20px;height:20px;border-radius:50%;background:#fff;transform:translateX(-50%)}
+.lab{display:flex;justify-content:space-between;font-size:14px;color:#8C949E}
+.out{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #242A33;margin-top:26px;padding-top:20px}
+.out b{font-size:30px;font-weight:600}
+footer{border-top:1px solid #1C2027;padding:38px 0;font-size:14px;color:#8C949E;display:flex;gap:26px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="logo">Yo<i>'</i>l</span>
+<nav><a href="#">Katalog</a><a href="#">Kredit</a><a href="#">Trade-in</a><a href="#">Kontakt</a></nav>
+<a href="#" class="btn">Sinov haydovi</a>
+</header>
+
+<div class="hero">
+<div>
+<h1>Mashinani <em>bugun</em> tanlang</h1>
+<p>Salonda 40 dan ortiq avtomobil. Kredit 30 daqiqada rasmiylashtiriladi, eski mashinangizni hisobga olamiz.</p>
+<a href="#" class="btn">Katalogni ochish</a>
+<a href="#" class="btn-line">Kredit hisoblash</a>
+</div>
+<div class="shape"><div class="wheels"><span></span><span></span></div></div>
+</div>
+
+<div class="filters">
+<span class="f on">Hammasi 42</span><span class="f">Sedan</span><span class="f">Krossover</span><span class="f">Yangi</span><span class="f">Ishlatilgan</span><span class="f">Avtomat</span><span class="f">200 mln gacha</span>
+</div>
+
+<section>
+<div class="hh"><h2>Omborda bor</h2><a href="#" style="color:#D62828;font-size:15px">Butun katalog →</a></div>
+<div class="cars">
+<div class="car"><div class="ph"></div><div class="b"><h3>Cobalt</h3><div class="sp">2024 · 1.5 L · Avtomat · 0 km</div><div class="pr"><b>168 000 000</b><span>Kredit →</span></div></div></div>
+<div class="car"><div class="ph"></div><div class="b"><h3>Tracker</h3><div class="sp">2023 · 1.5 T · Avtomat · 18 000 km</div><div class="pr"><b>245 000 000</b><span>Kredit →</span></div></div></div>
+<div class="car"><div class="ph"></div><div class="b"><h3>Captiva</h3><div class="sp">2024 · 1.5 T · Avtomat · 0 km</div><div class="pr"><b>312 000 000</b><span>Kredit →</span></div></div></div>
+</div>
+</section>
+
+<section>
+<div class="calc">
+<div>
+<h2>Kredit kalkulyatori</h2>
+<p>Boshlang'ich to'lovni siljitib, oylik to'lovni ko'ring. Raqamlar taxminiy.</p>
+<div class="bar"><i></i><b></b></div>
+<div class="lab"><span>0 %</span><span>Boshlang'ich 42 %</span><span>80 %</span></div>
+<div class="out"><span style="color:#8C949E">Oyiga, 36 oy</span><b>3 140 000 so'm</b></div>
+</div>
+<div style="border:1px solid #2A2F38;padding:30px">
+<div style="font-size:14px;color:#8C949E;margin-bottom:6px">Tanlangan avtomobil</div>
+<div style="font-size:22px;font-weight:600;margin-bottom:20px">Tracker 1.5 T</div>
+<div class="lab" style="padding:9px 0;border-bottom:1px solid #242A33"><span>Narxi</span><span style="color:#E8EAED">245 000 000</span></div>
+<div class="lab" style="padding:9px 0;border-bottom:1px solid #242A33"><span>Boshlang'ich</span><span style="color:#E8EAED">102 900 000</span></div>
+<div class="lab" style="padding:9px 0"><span>Muddat</span><span style="color:#E8EAED">36 oy</span></div>
+<a href="#" class="btn" style="display:block;text-align:center;margin-top:22px">Ariza qoldirish</a>
+</div>
+</div>
+</section>
+</div>
+
+<div class="wrap"><footer><span style="flex:1">Yo'l avtosalon · Sergeli, Yangi Sergeli 4</span><span>Telegram</span><span>+998 78 150 60 60</span></footer></div>
+</body>
+</html>

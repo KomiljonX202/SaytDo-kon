@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nur — go'zallik saloni</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url("./fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url("./fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Playfair;font-weight:500;src:url("./fonts/playfair-display-latin-500-normal.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#FBF6F4;color:#3B2F2C;line-height:1.6}
+.wrap{max-width:1140px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:Playfair,serif;font-weight:500;line-height:1.12}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:40px;padding:28px 0}
+.logo{font-family:Playfair;font-size:24px;letter-spacing:4px;text-transform:uppercase}
+nav{display:flex;gap:30px;font-size:15px;color:#8A7470;flex:1}
+.btn{display:inline-block;background:#B5838D;color:#fff;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:500}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:60px 0 90px}
+.hero h1{font-size:62px;margin-bottom:22px}
+.hero p{color:#8A7470;font-size:18px;max-width:400px;margin-bottom:32px}
+.art{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:140px 200px;gap:16px}
+.art div{border-radius:200px 200px 0 0}
+.art div:nth-child(2){border-radius:0 0 200px 200px;grid-row:span 2;align-self:stretch}
+.art div:nth-child(3){border-radius:999px;height:140px;align-self:end}
+.serv{padding:70px 0}
+.serv h2{font-size:40px;margin-bottom:40px}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.row{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid #EADFDB}
+.row span:first-child{font-size:16px}
+.dots{flex:1;border-bottom:1px dotted #CFBCB6;transform:translateY(-4px)}
+.row b{font-weight:500;color:#B5838D}
+.masters{padding:30px 0 80px}
+.masters h2{font-size:40px;margin-bottom:36px}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.m{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #EFE5E1}
+.m .ph{height:220px}
+.m .b{padding:20px 22px 24px}
+.m h3{font-size:21px;margin-bottom:4px}
+.m p{font-size:14px;color:#8A7470}
+.cta{background:#3B2F2C;color:#FBF6F4;border-radius:24px;padding:56px;display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-bottom:60px}
+.cta h2{font-size:38px;margin-bottom:10px}
+.cta p{color:#C3B2AD;max-width:420px}
+.cta a{background:#FBF6F4;color:#3B2F2C;padding:14px 28px;border-radius:999px;font-weight:500;font-size:15px}
+footer{padding:36px 0;border-top:1px solid #EADFDB;font-size:14px;color:#8A7470;display:flex;gap:26px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="logo">Nur</span>
+<nav><a href="#">Xizmatlar</a><a href="#">Ustalar</a><a href="#">Ishlarimiz</a><a href="#">Kontakt</a></nav>
+<a href="#" class="btn">Navbatga yozilish</a>
+</header>
+
+<div class="hero">
+<div>
+<h1>O'zingizga vaqt ajrating</h1>
+<p>Soch, teri va tirnoq parvarishi. Toshkent markazida, sokin muhitda, oldindan belgilangan vaqtda.</p>
+<a href="#" class="btn">Navbatga yozilish</a>
+</div>
+<div class="art">
+<div style="background:#E8CFC8"></div>
+<div style="background:#B5838D"></div>
+<div style="background:#D6BBA8"></div>
+</div>
+</div>
+
+<section class="serv">
+<h2>Xizmatlar va narxlar</h2>
+<div class="list">
+<div class="row"><span>Soch olish va shakl berish</span><span class="dots"></span><b>150 000</b></div>
+<div class="row"><span>Bo'yash, bir ton</span><span class="dots"></span><b>420 000</b></div>
+<div class="row"><span>Keratin tiklash</span><span class="dots"></span><b>680 000</b></div>
+<div class="row"><span>Manikyur, gel laklash</span><span class="dots"></span><b>180 000</b></div>
+<div class="row"><span>Yuz tozalash</span><span class="dots"></span><b>320 000</b></div>
+<div class="row"><span>Qosh va kiprik</span><span class="dots"></span><b>140 000</b></div>
+<div class="row"><span>To'y uchun soch turmagi</span><span class="dots"></span><b>550 000</b></div>
+<div class="row"><span>Pardoz, kechki</span><span class="dots"></span><b>400 000</b></div>
+</div>
+</section>
+
+<section class="masters">
+<h2>Ustalarimiz</h2>
+<div class="mcards">
+<div class="m"><div class="ph" style="background:#E8CFC8"></div><div class="b"><h3>Malika</h3><p>Soch ustasi · 9 yil</p></div></div>
+<div class="m"><div class="ph" style="background:#D6BBA8"></div><div class="b"><h3>Zulfiya</h3><p>Kosmetolog · 6 yil</p></div></div>
+<div class="m"><div class="ph" style="background:#C9A9A6"></div><div class="b"><h3>Nilufar</h3><p>Tirnoq ustasi · 4 yil</p></div></div>
+</div>
+</section>
+
+<div class="cta">
+<div style="flex:1 1 400px"><h2>Ertaga bo'sh vaqtlar bor</h2><p>Telegram orqali yozsangiz, bo'sh soatlarni yuboramiz va navbatni o'sha yerda belgilaymiz.</p></div>
+<a href="#">Telegramda yozish</a>
+</div>
+
+<footer><span style="flex:1">Nur · Shota Rustaveli 45</span><span>Instagram</span><span>+998 90 777 11 22</span></footer>
+</div>
+</body>
+</html>

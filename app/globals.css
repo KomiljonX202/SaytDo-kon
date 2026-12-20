@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palitra: smoky Black, Olive Drab, Bone, Floral White */
+  --color-ink: #11120d;
+  --color-deep: #11120d;
+  --color-slate: #2a2b22;
+  --color-muted: #565449;
+  --color-mist: #c6bca6;
+  --color-line: #d8cfbc;
+  --color-wash: #f4efe4;
+  --color-fill: #ede7da;
+
+  --color-accent: #565449;
+  --color-accent-dark: #3b3c31;
+  --color-accent-soft: #f0eadc;
+
+  --color-ok-bg: #e7f2ec;
+  --color-ok-ink: #1d5b3f;
+  --color-wait-bg: #fcf1dc;
+  --color-wait-ink: #7a5212;
+  --color-bad-bg: #fae8e8;
+  --color-bad-ink: #8c2a2a;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--color-ink);
+  background: #fffbf4;
+  /* Chetdan keladigan animatsiyalar telefonda sahifani yon tomonga
+     surib yubormasin. "clip" ishlatilyapti, "hidden" emas — chunki
+     "hidden" sticky bloklarni (ko'rgazma, gorizontal skroll) buzadi.
+     html ga ham qo'yilgan, aks holda body dan oshgan qism baribir
+     skroll hosil qiladi. */
+  overflow-x: clip;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes wordUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.word {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise {
+    animation: rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .anim-drift {
+    animation: drift 6.5s ease-in-out infinite;
+  }
+
+  /* So'zma-so'z ochiladigan sarlavha */
+  .words .word {
+    transform: translateY(105%);
+    opacity: 0;
+    transition:
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.6s ease;
+  }
+
+  .words.is-in .word {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* Skroll bilan ochiladigan bloklar */
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-up {
+    transform: translateY(64px);
+  }
+
+  .reveal-left {
+    transform: translateX(-70px);
+  }
+
+  .reveal-right {
+    transform: translateX(70px);
+  }
+
+  .reveal-zoom {
+    transform: scale(0.93);
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Suyuq shisha: orqa fon xiralashadi, ranglar to'yinadi, qirrasi yorug' */
+.glass {
+  background: rgba(255, 251, 244, 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(17, 18, 13, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(17, 18, 13, 0.04);
+}
+
+/* Skroll paytida navbar quyuqroq bo'ladi — ortidagi matn o'qilmay qolmasin */
+.glass-solid {
+  background: rgba(255, 251, 244, 0.93);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border-color: rgba(17, 18, 13, 0.1);
+}
+
+/* Statistika ustunlari */
+.bar-fill {
+  background: linear-gradient(90deg, #2a2b22 0%, #565449 100%);
+  transition: width 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-dark {
+  background: rgba(17, 18, 13, 0.52);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Tugma ustidan yugurib o'tadigan yorug'lik */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-shine:hover::after {
+    animation: shine 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(120%) skewX(-18deg);
+  }
+}
+
+/* Havola ostidagi chiziq chapdan o'ngga chiziladi */
+.link-sweep {
+  position: relative;
+  transition: color 0.25s;
+}
+
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-sweep:hover::after {
+  transform: scaleX(1);
+}
+
+/* Yopishqoq navbar uchun tepadan joy */
+.page-top {
+  padding-top: 84px;
+}
+
+/* Qulf ochilishi: qora parda tepadan pastga ketadi */
+.intro-lock,
+.intro-lock body {
+  overflow: hidden;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: #11120d;
+  animation: unlock 1.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes unlock {
+  0%,
+  38% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+.intro-mark {
+  animation: markOut 1.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes markOut {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  22% {
+    opacity: 1;
+    transform: none;
+  }
+  46% {
+    opacity: 1;
+    transform: none;
+  }
+  70% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.intro-line {
+  transform-origin: left;
+  animation: lineGrow 1.1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes lineGrow {
+  0% {
+    transform: scaleX(0);
+  }
+  60%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+/* Raqamlar bo'limi: telefonda ikkita ustun, kengroq ekranda hammasi
+   bir qatorda. Nechta katak borligi sahifada aniqlanadi. */
+@media (min-width: 640px) {
+  .figures > div {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+  }
+}

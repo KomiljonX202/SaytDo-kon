@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env*.local
+.DS_Store
+*.log
+.data
+
+# Kalit yaratadigan dastur — ichida maxfiy qiymatlar bor
+kalitlarni-ornat.bat
+
+# Maxfiy kalitlar
+secrets.local.json

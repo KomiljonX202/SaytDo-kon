@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazzat — restoran</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url("./fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url("./fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Playfair;font-weight:500;src:url("./fonts/playfair-display-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Playfair;font-weight:700;src:url("./fonts/playfair-display-latin-700-normal.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#17120F;color:#F2E9DE;line-height:1.6}
+.wrap{max-width:1140px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:Playfair,serif;font-weight:500;line-height:1.1}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:40px;padding:26px 0;border-bottom:1px solid #2C241E}
+.logo{font-family:Playfair;font-size:23px;font-weight:700;letter-spacing:.5px}
+nav{display:flex;gap:30px;font-size:15px;color:#BFAE9B;flex:1}
+.btn{display:inline-block;background:#C9743F;color:#17120F;padding:13px 26px;border-radius:2px;font-weight:500;font-size:15px;letter-spacing:.3px}
+.btn-line{border:1px solid #4A3C32;color:#F2E9DE;padding:13px 26px;font-size:15px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:92px 0}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#C9743F;margin-bottom:22px}
+.hero h1{font-size:68px;margin-bottom:24px}
+.hero p{color:#BFAE9B;font-size:18px;max-width:420px;margin-bottom:36px}
+.plate{aspect-ratio:1;border-radius:50%;background:#241C17;border:1px solid #3A2F27;display:grid;place-items:center;position:relative}
+.plate::before{content:"";width:62%;aspect-ratio:1;border-radius:50%;background:#C9743F}
+.plate::after{content:"";position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:#8E4A26}
+.strip{display:flex;gap:56px;padding:30px 0;border-top:1px solid #2C241E;border-bottom:1px solid #2C241E;font-size:14px;color:#BFAE9B}
+.strip b{font-family:Playfair;font-size:26px;color:#F2E9DE;display:block;font-weight:500}
+section.menu{padding:88px 0}
+.head{display:flex;align-items:flex-end;gap:24px;margin-bottom:44px}
+.head h2{font-size:42px;flex:1}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:#1E1813;border:1px solid #2C241E;overflow:hidden}
+.swatch{height:190px}
+.card .body{padding:22px 24px 26px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{font-size:14px;color:#A4917D;margin-bottom:16px}
+.price{font-family:Playfair;font-size:20px;color:#C9743F}
+.band{background:#C9743F;color:#17120F;padding:64px 0;margin-top:20px}
+.band h2{font-size:40px;margin-bottom:14px}
+.band p{max-width:460px;opacity:.85}
+.band .row{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.band .btn-dark{background:#17120F;color:#F2E9DE;padding:14px 28px;font-weight:500;font-size:15px}
+footer{padding:40px 0;font-size:14px;color:#7D6D5D;display:flex;gap:28px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="logo">Lazzat</span>
+<nav><a href="#">Menyu</a><a href="#">Biz haqimizda</a><a href="#">Galereya</a><a href="#">Kontakt</a></nav>
+<a href="#" class="btn">Stol bron qilish</a>
+</header>
+
+<div class="hero">
+<div>
+<div class="eyebrow">Toshkent · 2014 yildan</div>
+<h1>Olovda pishgan taomlar</h1>
+<p>Har kuni ertalab bozordan olinadigan mahsulotlar, ochiq oshxona va yong'oq o'tinida yonadigan tandir.</p>
+<a href="#" class="btn">Stol bron qilish</a>
+<a href="#" class="btn-line">Menyuni ko'rish</a>
+</div>
+<div class="plate"></div>
+</div>
+
+<div class="strip">
+<div><b>11</b> yillik tajriba</div>
+<div><b>64</b> taom menyuda</div>
+<div><b>120</b> o'rinli zal</div>
+<div><b>09:00</b> dan 23:00 gacha</div>
+</div>
+
+<section class="menu">
+<div class="head"><h2>Mashhur taomlar</h2><a href="#" style="color:#C9743F;font-size:15px">Butun menyu →</a></div>
+<div class="cards">
+<div class="card"><div class="swatch" style="background:#8E4A26"></div><div class="body"><h3>Tandir kabob</h3><p>Qo'y go'shti, achchiq qalampir, ko'k piyoz</p><div class="price">68 000 so'm</div></div></div>
+<div class="card"><div class="swatch" style="background:#5E6B3A"></div><div class="body"><h3>Yashil lag'mon</h3><p>Qo'lda tortilgan xamir, mavsumiy sabzavot</p><div class="price">52 000 so'm</div></div></div>
+<div class="card"><div class="swatch" style="background:#A8763C"></div><div class="body"><h3>To'y oshi</h3><p>Devzira guruch, qazi, danak</p><div class="price">45 000 so'm</div></div></div>
+</div>
+</section>
+</div>
+
+<div class="band">
+<div class="wrap row">
+<div style="flex:1 1 420px"><h2>Kechqurunga stol oling</h2><p>Juma va shanba kunlari zal odatda to'lib qoladi. Oldindan bron qilsangiz, deraza yonidagi stolni saqlab qo'yamiz.</p></div>
+<a href="#" class="btn-dark">+998 90 123 45 67</a>
+</div>
+</div>
+
+<div class="wrap"><footer><span style="flex:1">Lazzat · Amir Temur ko'chasi 108</span><span>Instagram</span><span>Telegram</span></footer></div>
+</body>
+</html>

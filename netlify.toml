@@ -1,0 +1,38 @@
+# Netlify sozlamalari.
+#
+# Netlify Next.js ni o'zi taniydi va hech qanday sozlamasiz joylay oladi.
+# Shuning uchun bu yerda faqat kerakli narsa turibdi: Node versiyasi va
+# xavfsizlik sarlavhalari.
+#
+# MUHIM: publish papkasini qo'lda yozmang. Netlify uni o'zi hal qiladi;
+# qo'lda yozilsa CSS va shriftlar topilmay qolishi mumkin.
+#
+# Kalitlar (TELEGRAM_BOT_TOKEN, ADMIN_KEY va boshqalar) bu faylga
+# yozilmaydi. Ular Netlify panelida: Site settings → Environment
+# variables.
+
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Umumiy xavfsizlik sarlavhalari
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Yashirin panel qidiruv tizimlariga tushmasin
+[[headers]]
+  for = "/komiljon"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Dasturchi sahifalari ham indekslanmasin
+[[headers]]
+  for = "/dasturchi"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

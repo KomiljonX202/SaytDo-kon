@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saodat — to'yxona</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url("./fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url("./fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Playfair;font-weight:500;src:url("./fonts/playfair-display-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Playfair;font-weight:700;src:url("./fonts/playfair-display-latin-700-normal.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#FAF6EF;color:#2A241C;line-height:1.6}
+.wrap{max-width:1140px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:Playfair,serif;font-weight:500;line-height:1.1}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:40px;padding:26px 0}
+.logo{font-family:Playfair;font-size:26px;font-weight:700;letter-spacing:1px}
+nav{display:flex;gap:30px;font-size:15px;color:#7C6F5C;flex:1}
+.btn{display:inline-block;background:#A9813F;color:#FAF6EF;padding:14px 28px;font-size:15px;font-weight:500;letter-spacing:.3px}
+.hero{text-align:center;padding:54px 0 64px}
+.eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#A9813F;margin-bottom:20px}
+.hero h1{font-size:76px;margin-bottom:20px}
+.hero p{color:#7C6F5C;font-size:18px;max-width:520px;margin:0 auto 32px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;margin-bottom:76px}
+.gallery div:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery div:nth-child(4){grid-row:span 2}
+.halls{padding-bottom:76px}
+.hh{display:flex;align-items:flex-end;gap:24px;margin-bottom:38px}
+.hh h2{font-size:44px;flex:1}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.h{background:#fff;border:1px solid #EADFC9}
+.h .ph{height:200px}
+.h .b{padding:24px 26px 28px}
+.h h3{font-size:24px;margin-bottom:10px}
+.h .r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F2EADB;font-size:15px;color:#7C6F5C}
+.h .r:last-of-type{border:0;margin-bottom:14px}
+.h .r b{color:#2A241C;font-weight:500}
+.h a{display:block;text-align:center;border:1px solid #A9813F;color:#A9813F;padding:11px;font-size:14px;font-weight:500}
+.band{background:#2A241C;color:#FAF6EF;padding:64px 0;text-align:center}
+.band h2{font-size:42px;margin-bottom:12px}
+.band p{color:#B5A68E;max-width:480px;margin:0 auto 28px}
+.band a{background:#A9813F;color:#FAF6EF;padding:14px 30px;font-weight:500;font-size:15px;display:inline-block}
+footer{padding:38px 0;font-size:14px;color:#7C6F5C;display:flex;gap:26px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="logo">Saodat</span>
+<nav><a href="#">Zallar</a><a href="#">Galereya</a><a href="#">Narxlar</a><a href="#">Bo'sh kunlar</a></nav>
+<a href="#" class="btn">Bron qilish</a>
+</header>
+
+<div class="hero">
+<div class="eyebrow">To'yxona · Toshkent</div>
+<h1>Umringizdagi eng yorqin kun</h1>
+<p>Uch zal, 120 dan 600 kishigacha. O'z oshxonamiz, bezash xizmati va mehmonlar uchun qulay avtoturargoh.</p>
+<a href="#" class="btn">Bo'sh kunlarni ko'rish</a>
+</div>
+
+<div class="gallery">
+<div style="background:#D9C7A6"></div>
+<div style="background:#C5B195"></div>
+<div style="background:#E3D5BC"></div>
+<div style="background:#B8A383"></div>
+<div style="background:#EADFC9"></div>
+<div style="background:#CFC0A4"></div>
+</div>
+
+<section class="halls">
+<div class="hh"><h2>Zallar</h2><a href="#" style="color:#A9813F;font-size:15px">Hammasini ko'rish →</a></div>
+<div class="hgrid">
+<div class="h"><div class="ph" style="background:#D9C7A6"></div><div class="b"><h3>Oltin zal</h3><div class="r"><span>Sig'imi</span><b>600 kishi</b></div><div class="r"><span>Kishi boshiga</span><b>180 000</b></div><a href="#">Bo'sh kunlar</a></div></div>
+<div class="h"><div class="ph" style="background:#C5B195"></div><div class="b"><h3>Marmar zal</h3><div class="r"><span>Sig'imi</span><b>350 kishi</b></div><div class="r"><span>Kishi boshiga</span><b>150 000</b></div><a href="#">Bo'sh kunlar</a></div></div>
+<div class="h"><div class="ph" style="background:#E3D5BC"></div><div class="b"><h3>Bog' zali</h3><div class="r"><span>Sig'imi</span><b>120 kishi</b></div><div class="r"><span>Kishi boshiga</span><b>130 000</b></div><a href="#">Bo'sh kunlar</a></div></div>
+</div>
+</section>
+</div>
+
+<div class="band">
+<div class="wrap">
+<h2>Kelgusi oyda 9 ta kun bo'sh</h2>
+<p>Bahor va kuz oylari odatda to'rt-besh oy oldin band qilinadi. Sanani belgilab qo'ying.</p>
+<a href="#">Telegramda yozish</a>
+</div>
+</div>
+
+<div class="wrap"><footer><span style="flex:1">Saodat to'yxonasi · Yunusobod 19-mavze</span><span>Instagram</span><span>+998 71 244 88 00</span></footer></div>
+</body>
+</html>

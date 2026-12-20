@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilim — o'quv markazi</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url("./fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url("./fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url("./fonts/inter-latin-600-normal.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#fff;color:#16261B;line-height:1.6}
+.wrap{max-width:1140px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-weight:600;line-height:1.12;letter-spacing:-.6px}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:40px;padding:24px 0}
+.logo{font-size:22px;font-weight:600}
+.logo i{font-style:normal;color:#3E7C3A}
+nav{display:flex;gap:28px;font-size:15px;color:#55685B;flex:1}
+.btn{display:inline-block;background:#3E7C3A;color:#fff;padding:13px 26px;border-radius:10px;font-size:15px;font-weight:500}
+.hero{background:#F2F7EF;border-radius:28px;padding:66px 56px;margin-bottom:72px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:54px;margin-bottom:18px}
+.hero p{color:#55685B;font-size:18px;max-width:430px;margin-bottom:28px}
+.pills{display:flex;gap:12px;flex-wrap:wrap}
+.pill{background:#fff;border:1px solid #DCE7D7;border-radius:999px;padding:8px 16px;font-size:14px}
+.box{background:#fff;border-radius:20px;padding:28px;border:1px solid #DCE7D7}
+.box h3{font-size:17px;margin-bottom:16px}
+.ln{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #EDF3EA;font-size:15px}
+.ln:last-child{border:0}
+.ln b{font-weight:500;color:#3E7C3A}
+section{padding-bottom:72px}
+section h2{font-size:36px;margin-bottom:10px}
+.sub{color:#55685B;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.c{border:1px solid #DCE7D7;border-radius:18px;overflow:hidden}
+.c .ph{height:150px}
+.c .b{padding:22px 24px 26px}
+.c h3{font-size:20px;margin-bottom:8px}
+.c p{font-size:15px;color:#55685B;margin-bottom:16px}
+.meta{display:flex;gap:16px;font-size:14px;color:#55685B}
+.meta b{color:#16261B;font-weight:500}
+.cta{background:#16261B;color:#fff;border-radius:28px;padding:56px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.cta h2{font-size:38px;margin-bottom:10px}
+.cta p{color:#A8BBAE;max-width:440px}
+.cta a{background:#8CC63F;color:#16261B;padding:14px 28px;border-radius:10px;font-weight:500;font-size:15px}
+footer{padding:40px 0;font-size:14px;color:#55685B;display:flex;gap:26px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="logo">Bilim<i>.</i></span>
+<nav><a href="#">Kurslar</a><a href="#">O'qituvchilar</a><a href="#">Natijalar</a><a href="#">Kontakt</a></nav>
+<a href="#" class="btn">Sinov darsi</a>
+</header>
+
+<div class="hero">
+<div>
+<h1>Til o'rganishni bu safar oxiriga yetkazing</h1>
+<p>Kichik guruhlar, haftada uch marta, har oy yozma va og'zaki imtihon. Birinchi dars bepul.</p>
+<div class="pills"><span class="pill">Ingliz tili</span><span class="pill">IELTS</span><span class="pill">Rus tili</span><span class="pill">Matematika</span></div>
+</div>
+<div class="box">
+<h3>Yaqin guruhlar</h3>
+<div class="ln"><span>Ingliz tili, boshlang'ich</span><b>22 dek</b></div>
+<div class="ln"><span>IELTS tayyorlov</span><b>5 yan</b></div>
+<div class="ln"><span>Rus tili, suhbat</span><b>12 yan</b></div>
+<div class="ln"><span>Matematika, 9-sinf</span><b>15 yan</b></div>
+</div>
+</div>
+
+<section>
+<h2>Kurslar</h2>
+<p class="sub">Har bir guruhda 8 tadan 12 tagacha o'quvchi</p>
+<div class="grid">
+<div class="c"><div class="ph" style="background:#DCE7D7"></div><div class="b"><h3>Ingliz tili</h3><p>A1 dan B2 gacha. Darslar suhbatga qurilgan, grammatika uy vazifasida.</p><div class="meta"><span>Davomiyligi <b>6 oy</b></span><span><b>450 000</b>/oy</span></div></div></div>
+<div class="c"><div class="ph" style="background:#D7E3EC"></div><div class="b"><h3>IELTS tayyorlov</h3><p>Maqsad 6.5 va undan yuqori. Har hafta to'liq sinov imtihoni.</p><div class="meta"><span>Davomiyligi <b>4 oy</b></span><span><b>650 000</b>/oy</span></div></div></div>
+<div class="c"><div class="ph" style="background:#EDE6D4"></div><div class="b"><h3>Matematika</h3><p>Maktab dasturi va universitetga kirish uchun qo'shimcha mashg'ulotlar.</p><div class="meta"><span>Davomiyligi <b>9 oy</b></span><span><b>400 000</b>/oy</span></div></div></div>
+</div>
+</section>
+
+<section>
+<div class="cta">
+<div style="flex:1 1 420px"><h2>Birinchi dars bepul</h2><p>Kelib ko'ring, o'qituvchi bilan tanishing va darajangizni aniqlang. Hech qanday majburiyat yo'q.</p></div>
+<a href="#">Sinov darsiga yozilish</a>
+</div>
+</section>
+
+<footer><span style="flex:1">Bilim o'quv markazi · Mirzo Ulug'bek 12</span><span>Telegram</span><span>+998 90 555 00 11</span></footer>
+</div>
+</body>
+</html>

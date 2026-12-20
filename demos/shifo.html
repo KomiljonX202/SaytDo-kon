@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shifo — klinika</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url("./fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url("./fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url("./fonts/inter-latin-600-normal.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#fff;color:#0F2231;line-height:1.6}
+.wrap{max-width:1140px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-weight:600;line-height:1.14;letter-spacing:-.5px}
+a{color:inherit;text-decoration:none}
+.top{background:#0E4F7A;color:#CFE4F2;font-size:13px}
+.top .wrap{display:flex;gap:28px;padding:9px 40px}
+header{display:flex;align-items:center;gap:40px;padding:22px 0;border-bottom:1px solid #E3EBF1}
+.logo{font-size:21px;font-weight:600;color:#0E6BA8}
+nav{display:flex;gap:28px;font-size:15px;color:#4A6579;flex:1}
+.btn{display:inline-block;background:#0E6BA8;color:#fff;padding:13px 24px;border-radius:8px;font-size:15px;font-weight:500}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:70px 0}
+.hero h1{font-size:52px;margin-bottom:20px}
+.hero p{color:#4A6579;font-size:18px;max-width:440px;margin-bottom:30px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.tag{background:#EAF3F9;color:#0E4F7A;padding:7px 14px;border-radius:999px;font-size:14px}
+.panel{background:#EAF3F9;border-radius:20px;padding:30px}
+.panel h3{font-size:18px;margin-bottom:18px}
+.field{background:#fff;border:1px solid #D3E2EC;border-radius:10px;padding:13px 15px;font-size:15px;color:#7E94A4;margin-bottom:12px}
+.panel .btn{width:100%;text-align:center;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:36px 0;border-top:1px solid #E3EBF1;border-bottom:1px solid #E3EBF1}
+.stats b{display:block;font-size:34px;font-weight:600;color:#0E6BA8}
+.stats span{font-size:14px;color:#4A6579}
+section{padding:72px 0}
+section h2{font-size:36px;margin-bottom:12px}
+.sub{color:#4A6579;margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.c{border:1px solid #E3EBF1;border-radius:16px;padding:28px}
+.c .ic{width:46px;height:46px;border-radius:12px;background:#EAF3F9;margin-bottom:18px}
+.c h3{font-size:19px;margin-bottom:8px}
+.c p{font-size:15px;color:#4A6579}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.d{border:1px solid #E3EBF1;border-radius:16px;overflow:hidden}
+.d .ph{height:180px;background:#D9E7F1}
+.d .b{padding:18px 20px 22px}
+.d h3{font-size:17px;margin-bottom:3px}
+.d p{font-size:14px;color:#4A6579}
+footer{background:#0F2231;color:#9FB3C2;padding:44px 0;font-size:14px}
+footer .wrap{display:flex;gap:28px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Har kuni 08:00 – 20:00</span><span>+998 71 200 30 40</span><span style="margin-left:auto">Natijalarni tekshirish</span></div></div>
+<div class="wrap">
+<header>
+<span class="logo">Shifo</span>
+<nav><a href="#">Yo'nalishlar</a><a href="#">Shifokorlar</a><a href="#">Narxlar</a><a href="#">Kontakt</a></nav>
+<a href="#" class="btn">Qabulga yozilish</a>
+</header>
+
+<div class="hero">
+<div>
+<h1>Tashxisdan davolashgacha, bitta joyda</h1>
+<p>14 yo'nalish, o'z laboratoriyamiz va zamonaviy tekshiruv uskunalari. Natijani shu kuni olasiz.</p>
+<div class="tags"><span class="tag">Kardiologiya</span><span class="tag">Nevrologiya</span><span class="tag">UZI</span><span class="tag">Laboratoriya</span><span class="tag">Pediatriya</span></div>
+<a href="#" class="btn">Qabulga yozilish</a>
+</div>
+<div class="panel">
+<h3>Qabulga yozilish</h3>
+<div class="field">Ismingiz</div>
+<div class="field">Telefon raqamingiz</div>
+<div class="field">Yo'nalish tanlang</div>
+<a href="#" class="btn">Yuborish</a>
+</div>
+</div>
+
+<div class="stats">
+<div><b>14</b><span>yo'nalish</span></div>
+<div><b>38</b><span>shifokor</span></div>
+<div><b>6</b><span>soatda natija</span></div>
+<div><b>24k</b><span>yillik bemor</span></div>
+</div>
+
+<section>
+<h2>Yo'nalishlar</h2>
+<p class="sub">Eng ko'p murojaat qilinadigan bo'limlar</p>
+<div class="grid">
+<div class="c"><div class="ic" style="background:#D9E7F1"></div><h3>Kardiologiya</h3><p>EKG, exokardiografiya, sutkalik monitoring va kardiolog maslahati.</p></div>
+<div class="c"><div class="ic" style="background:#DCEDE4"></div><h3>Laboratoriya</h3><p>Qon va siydik tahlillari. Ko'pchilik natijalar olti soatda tayyor.</p></div>
+<div class="c"><div class="ic" style="background:#EDE4DC"></div><h3>Pediatriya</h3><p>Bolalar uchun alohida qabul, emlash taqvimi va profilaktik ko'rik.</p></div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<h2>Shifokorlar</h2>
+<p class="sub">Hammasi oliy toifali mutaxassislar</p>
+<div class="docs">
+<div class="d"><div class="ph"></div><div class="b"><h3>Dilnoza Rahimova</h3><p>Kardiolog · 16 yil</p></div></div>
+<div class="d"><div class="ph" style="background:#DCEDE4"></div><div class="b"><h3>Bekzod Yusupov</h3><p>Nevrolog · 12 yil</p></div></div>
+<div class="d"><div class="ph" style="background:#EDE4DC"></div><div class="b"><h3>Sevara Qodirova</h3><p>Pediatr · 9 yil</p></div></div>
+<div class="d"><div class="ph" style="background:#E6DEEC"></div><div class="b"><h3>Rustam Aliyev</h3><p>UZI mutaxassisi · 11 yil</p></div></div>
+</div>
+</section>
+</div>
+
+<footer><div class="wrap"><span style="flex:1">Shifo klinikasi · Chilonzor 9-kvartal</span><span>Litsenziya AB-0142</span><span>+998 71 200 30 40</span></div></footer>
+</body>
+</html>
