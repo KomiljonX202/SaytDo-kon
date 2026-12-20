@@ -14,6 +14,10 @@ import { secret } from "@/lib/secrets";
 //
 // Ikkalasi ham javob bermasa, forma namuna rejimiga o'tadi.
 
+
+// Hech qachon keshlanmasin — admin o'zgarishi darhol ko'rinsin
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 export const maxDuration = 30;
 
 function ok(url) {

@@ -12,6 +12,10 @@ import { formatPhone, telegramPhoneLink } from "@/lib/phone";
 // keyin chiqadi.
 
 // Nomdan manzil yasaymiz: "Obyekt Nazorat" -> "obyekt-nazorat"
+
+// Hech qachon keshlanmasin — admin o'zgarishi darhol ko'rinsin
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 function makeSlug(title) {
   const map = { "'": "", "ʻ": "", "’": "", ç: "c", ğ: "g", ş: "s", ı: "i" };
   return title

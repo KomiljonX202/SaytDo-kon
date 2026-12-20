@@ -17,6 +17,10 @@ import { sendTelegram, esc } from "@/lib/telegram";
 //
 // Kalitlar yo'q bo'lsa kod baribir yaratiladi, faqat xabar yuborilmaydi.
 
+
+// Hech qachon keshlanmasin — admin o'zgarishi darhol ko'rinsin
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 export async function POST(request) {
   let body = {};
   try {

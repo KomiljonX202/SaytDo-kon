@@ -11,7 +11,7 @@ import { formatPrice } from "@/lib/format";
 import { TELEGRAM_USERNAME, SITE_NAME } from "@/lib/config";
 
 // Yangi shablon tasdiqlangach darhol ochilsin
-export const revalidate = 60;
+export const revalidate = 15;
 
 // Mavjud shablonlarni oldindan tayyorlab qo'yamiz — mehmon kutmasin.
 // Yangi tasdiqlangani birinchi ochilishda tayyorlanadi va keshga tushadi.

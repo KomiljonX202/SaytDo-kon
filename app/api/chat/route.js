@@ -8,6 +8,10 @@ import { secret } from "@/lib/secrets";
 // Dasturchi o'z sessiyasi bilan kiradi va faqat o'z suhbatini ko'radi.
 // Sayt egasi ADMIN_KEY bilan kiradi va istagan suhbatni ochadi.
 
+
+// Hech qachon keshlanmasin — admin o'zgarishi darhol ko'rinsin
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 async function who(request) {
   // Avval admin kalitini qaraymiz
   const adminKey = secret("ADMIN_KEY");

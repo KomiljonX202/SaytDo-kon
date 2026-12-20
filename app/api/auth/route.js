@@ -22,6 +22,10 @@ import { sendTelegram, esc } from "@/lib/telegram";
 // DELETE — chiqish
 // PATCH  — parolni o'zgartirish (kirgan odam o'zinikini)
 
+
+// Hech qachon keshlanmasin — admin o'zgarishi darhol ko'rinsin
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 const MIN_PASSWORD = 8;
 
 async function startSession(phone) {

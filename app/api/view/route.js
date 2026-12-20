@@ -5,6 +5,10 @@ import { findTemplate } from "@/lib/catalog";
 // Bitta mehmon bitta shablonni qayta-qayta ochsa, brauzer tomonida
 // to'xtatiladi (components/ViewPing.js) — ko'rish soni shishib ketmaydi.
 
+
+// Hech qachon keshlanmasin — admin o'zgarishi darhol ko'rinsin
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 export async function POST(request) {
   let body = {};
   try {

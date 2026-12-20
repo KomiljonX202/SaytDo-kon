@@ -42,6 +42,10 @@ import { formatPrice } from "@/lib/format";
 
 // Kalitni bir xil vaqtda solishtiramiz — javob tezligidan kalitni
 // taxmin qilib bo'lmasin
+
+// Hech qachon keshlanmasin — admin o'zgarishi darhol ko'rinsin
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 function sameKey(a, b) {
   const x = Buffer.from(String(a));
   const y = Buffer.from(String(b));

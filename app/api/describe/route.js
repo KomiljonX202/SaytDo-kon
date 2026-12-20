@@ -9,6 +9,10 @@ import { textFromHtml } from "@/lib/html";
 // matnlarini tayyorlab beradi: nomi, qisqa izohi, yo'nalishi va
 // xususiyatlari. Dasturchi keyin ularni o'zi tahrirlaydi.
 
+
+// Hech qachon keshlanmasin — admin o'zgarishi darhol ko'rinsin
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 export const maxDuration = 30;
 
 // Bitta dasturchi soatiga nechta marta so'rashi mumkin. Kalit limiti

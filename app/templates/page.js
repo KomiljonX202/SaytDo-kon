@@ -12,7 +12,7 @@ export const metadata = {
 
 // Sahifa CDN da tayyor turadi, bir daqiqada bir marta yangilanadi.
 // Shablon tasdiqlanganda admin paneli uni darhol yangilaydi.
-export const revalidate = 60;
+export const revalidate = 15;
 
 export default async function Catalog() {
   const everything = await allTemplates();

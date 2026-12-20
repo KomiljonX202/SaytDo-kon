@@ -43,7 +43,7 @@ export default function AdminBoard() {
   const load = useCallback(async (adminKey) => {
     setError("");
     try {
-      const res = await fetch("/api/admin", { headers: { "x-admin-key": adminKey } });
+      const res = await fetch("/api/admin", { cache: "no-store", headers: { "x-admin-key": adminKey } });
       const data = await res.json();
       if (!res.ok || !data.ok) {
         setOrders(null);
@@ -102,6 +102,7 @@ export default function AdminBoard() {
     setError("");
     try {
       const res = await fetch("/api/admin", {
+        cache: "no-store",
         method: "POST",
         headers: { "Content-Type": "application/json", "x-admin-key": key },
         body: JSON.stringify(payload),
@@ -141,6 +142,7 @@ export default function AdminBoard() {
     setBusy(code);
     try {
       const res = await fetch("/api/admin", {
+        cache: "no-store",
         method: "POST",
         headers: { "Content-Type": "application/json", "x-admin-key": key },
         body: JSON.stringify({ code, status }),
@@ -208,6 +210,7 @@ export default function AdminBoard() {
             setSent("");
             setSent("");
             const res = await fetch("/api/admin", {
+        cache: "no-store",
               method: "POST",
               headers: { "Content-Type": "application/json", "x-admin-key": key },
               body: JSON.stringify({ action: "report" }),
