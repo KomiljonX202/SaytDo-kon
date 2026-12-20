@@ -87,7 +87,7 @@ const faq = [
   },
 ];
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function Home() {
   const [templates, stats] = await Promise.all([allTemplates(), getStats()]);

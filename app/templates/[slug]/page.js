@@ -5,13 +5,19 @@ import Footer from "@/components/Footer";
 import Shot from "@/components/Shot";
 import OrderButton from "@/components/OrderButton";
 import ViewPing from "@/components/ViewPing";
-import { categoryName } from "@/lib/data";
+import { categoryName, getTemplates } from "@/lib/data";
 import { findTemplate } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
 import { TELEGRAM_USERNAME, SITE_NAME } from "@/lib/config";
 
 // Yangi shablon tasdiqlangach darhol ochilsin
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+// Mavjud shablonlarni oldindan tayyorlab qo'yamiz — mehmon kutmasin.
+// Yangi tasdiqlangani birinchi ochilishda tayyorlanadi va keshga tushadi.
+export function generateStaticParams() {
+  return getTemplates().map((t) => ({ slug: t.slug }));
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

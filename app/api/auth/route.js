@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { allowed, failed, passed, who } from "@/lib/ratelimit";
 import {
   SESSION_COOKIE,
   authReady,
@@ -97,12 +98,24 @@ export async function POST(request) {
     return Response.json({ ok: false, reason: "missing" }, { status: 400 });
   }
 
+  // Parolni ketma-ket terib topishga yo'l qo'ymaymiz
+  const gate = "kirish:" + who(request);
+  const check = allowed(gate);
+  if (!check.ok) {
+    return Response.json(
+      { ok: false, reason: "too-many", waitSec: check.waitSec },
+      { status: 429 },
+    );
+  }
+
   const dev = await getDeveloper(phone);
   // Raqam topilmasa ham, parol xato bo'lsa ham bir xil javob —
   // qaysi raqam ro'yxatda borligini tashqaridan bilib bo'lmasin
   if (!dev || !checkPassword(password, dev.password_hash)) {
+    failed(gate);
     return Response.json({ ok: false, reason: "wrong" }, { status: 401 });
   }
+  passed(gate);
 
   await touchDeveloper(phone);
   await startSession(dev.phone);

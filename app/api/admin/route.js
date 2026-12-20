@@ -23,6 +23,9 @@ import { secret } from "@/lib/secrets";
 import { getTemplates, categories } from "@/lib/data";
 import { allTemplates, findTemplate } from "@/lib/catalog";
 import { sendTelegram, esc, telegramReady } from "@/lib/telegram";
+import { revalidatePath } from "next/cache";
+import { allowed, failed, passed, who } from "@/lib/ratelimit";
+import { timingSafeEqual } from "crypto";
 import { formatPrice } from "@/lib/format";
 
 // Admin paneli shu yo'l orqali buyurtmalarni va dasturchi hisoblarini
@@ -37,11 +40,30 @@ import { formatPrice } from "@/lib/format";
 // Bu oddiy qulf, to'liq ro'yxatdan o'tish tizimi emas. Keyinroq Supabase
 // Auth qo'shsangiz, shu yerni almashtirasiz.
 
+// Kalitni bir xil vaqtda solishtiramiz — javob tezligidan kalitni
+// taxmin qilib bo'lmasin
+function sameKey(a, b) {
+  const x = Buffer.from(String(a));
+  const y = Buffer.from(String(b));
+  if (x.length !== y.length) return false;
+  return timingSafeEqual(x, y);
+}
+
 function guard(request) {
   const expected = secret("ADMIN_KEY");
   if (!expected) return "no-key";
+
+  // Ketma-ket terib topishga yo'l yo'q
+  const key = "admin:" + who(request);
+  const gate = allowed(key);
+  if (!gate.ok) return "too-many:" + gate.waitSec;
+
   const given = request.headers.get("x-admin-key");
-  if (given !== expected) return "wrong-key";
+  if (!given || !sameKey(given, expected)) {
+    failed(key);
+    return "wrong-key";
+  }
+  passed(key);
   return null;
 }
 
@@ -112,10 +134,26 @@ async function snapshot() {
   };
 }
 
+// Ommaviy sahifalar CDN da turadi. O'zgarish kiritilganda ularni
+// darhol yangilaymiz — admin 60 soniya kutib o'tirmasin.
+function refresh() {
+  revalidatePath("/");
+  revalidatePath("/templates");
+  revalidatePath("/templates/[slug]", "page");
+}
+
+async function fresh(extra = {}) {
+  refresh();
+  return Response.json({ ok: true, ...extra, ...(await snapshot()) });
+}
+
 export async function GET(request) {
   const problem = guard(request);
   if (problem) {
-    return Response.json({ ok: false, reason: problem }, { status: 401 });
+    return Response.json(
+      { ok: false, reason: problem.split(":")[0], waitSec: Number(problem.split(":")[1]) || undefined },
+      { status: problem.startsWith("too-many") ? 429 : 401 },
+    );
   }
   return Response.json({ ok: true, ...(await snapshot()) });
 }
@@ -123,7 +161,10 @@ export async function GET(request) {
 export async function POST(request) {
   const problem = guard(request);
   if (problem) {
-    return Response.json({ ok: false, reason: problem }, { status: 401 });
+    return Response.json(
+      { ok: false, reason: problem.split(":")[0], waitSec: Number(problem.split(":")[1]) || undefined },
+      { status: problem.startsWith("too-many") ? 429 : 401 },
+    );
   }
 
   let body = {};
@@ -151,7 +192,7 @@ export async function POST(request) {
     if (!result.ok) return Response.json(result, { status: 400 });
 
     await reassignTemplates(oldKey, devKey || `u${phone}`);
-    return Response.json({ ok: true, ...(await snapshot()) });
+    return fresh();
   }
 
   // Parolni unutgan dasturchiga yangisini berish
@@ -162,7 +203,7 @@ export async function POST(request) {
     if (!result.ok) {
       return Response.json(result, { status: 400 });
     }
-    return Response.json({ ok: true, password, phone, ...(await snapshot()) });
+    return fresh({ password, phone });
   }
 
   if (action === "remove-developer") {
@@ -171,7 +212,7 @@ export async function POST(request) {
     if (!result.ok) {
       return Response.json(result, { status: 400 });
     }
-    return Response.json({ ok: true, ...(await snapshot()) });
+    return fresh();
   }
 
   // Sotuvni qo'lda belgilash — buyurtma yozilmagan bo'lsa ham.
@@ -199,7 +240,7 @@ export async function POST(request) {
         );
       }
     }
-    return Response.json({ ok: true, ...(await snapshot()) });
+    return fresh();
   }
 
   // Hozirgi holatni Telegramga yuborish
@@ -261,7 +302,7 @@ export async function POST(request) {
 
     const result = await setOverride(slug, patch);
     if (!result.ok) return Response.json(result, { status: 400 });
-    return Response.json({ ok: true, ...(await snapshot()) });
+    return fresh();
   }
 
   // O'zgarishlarni bekor qilib, asl holiga qaytarish
@@ -269,7 +310,7 @@ export async function POST(request) {
     const slug = String(body.slug || "").trim();
     const result = await clearOverride(slug);
     if (!result.ok) return Response.json(result, { status: 400 });
-    return Response.json({ ok: true, ...(await snapshot()) });
+    return fresh();
   }
 
   // ------------------------------------------------- shablonni tasdiqlash
@@ -278,7 +319,7 @@ export async function POST(request) {
     const status = String(body.status || "").trim();
     const result = await setTemplateStatus(slug, status);
     if (!result.ok) return Response.json(result, { status: 400 });
-    return Response.json({ ok: true, ...(await snapshot()) });
+    return fresh();
   }
 
   // Saytni o'chirish. Dasturchi yuborgani butunlay o'chadi; kodda
@@ -291,7 +332,7 @@ export async function POST(request) {
       const marked = await setOverride(slug, { hidden: true, deleted: true });
       if (!marked.ok) return Response.json(marked, { status: 400 });
     }
-    return Response.json({ ok: true, ...(await snapshot()) });
+    return fresh();
   }
 
   // O'chirilganni qaytarish
@@ -299,7 +340,7 @@ export async function POST(request) {
     const slug = String(body.slug || "").trim();
     const result = await setOverride(slug, { hidden: false, deleted: false });
     if (!result.ok) return Response.json(result, { status: 400 });
-    return Response.json({ ok: true, ...(await snapshot()) });
+    return fresh();
   }
 
   // ------------------------------------------------------- buyurtma holati
@@ -313,5 +354,5 @@ export async function POST(request) {
     return Response.json(result, { status: result.reason === "not-found" ? 404 : 400 });
   }
 
-  return Response.json({ ok: true, ...(await snapshot()) });
+  return fresh();
 }

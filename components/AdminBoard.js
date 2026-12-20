@@ -50,7 +50,9 @@ export default function AdminBoard() {
         setError(
           data.reason === "no-key"
             ? "Serverda ADMIN_KEY qo'yilmagan. .env.local ga qo'shing va serverni qayta ishga tushiring."
-            : "Kalit to'g'ri kelmadi.",
+            : data.reason === "too-many"
+              ? `Juda ko'p xato urinish. ${Math.ceil((data.waitSec || 900) / 60)} daqiqadan keyin qayta urining.`
+              : "Kalit to'g'ri kelmadi.",
         );
         return false;
       }
