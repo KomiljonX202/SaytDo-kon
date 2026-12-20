@@ -13,10 +13,16 @@ import Link from "next/link";
 import CatalogControls from "./CatalogControls";
 import { categories, categoryName } from "@/lib/data";
 
-export default function CatalogBrowser({ templates: everything }) {
+// Manzildagi ?kategoriya= ni o'qiydigan qism. Next.js buni oldindan
+// tayyorlay olmaydi, shuning uchun u Suspense ichida turadi.
+export default function CatalogBrowser({ templates }) {
   const params = useSearchParams();
-  const active = params.get("kategoriya") || null;
+  return <CatalogShell templates={templates} active={params.get("kategoriya") || null} />;
+}
 
+// Hoziroq chiziladigan qism — serverda ham ishlaydi, shuning uchun
+// shablonlar HTML ichida bo'ladi va Google ularni ko'radi.
+export function CatalogShell({ templates: everything, active = null }) {
   const { templates, total, counts } = useMemo(() => {
     const counts = {};
     everything.forEach((t) => {

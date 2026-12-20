@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CatalogBrowser from "@/components/CatalogBrowser";
+import CatalogBrowser, { CatalogShell } from "@/components/CatalogBrowser";
 import { allTemplates } from "@/lib/catalog";
 
 import { SITE_NAME } from "@/lib/config";
@@ -20,7 +20,10 @@ export default async function Catalog() {
   return (
     <>
       <Header />
-      <Suspense fallback={<div className="min-h-screen" />}>
+      {/* Kutish holatida to'liq ro'yxat chiziladi — shu HTML saqlanadi,
+          shuning uchun Google hamma shablonni ko'radi. Brauzer ochilgach
+          manzildagi yo'nalish bo'yicha saralanadi. */}
+      <Suspense fallback={<CatalogShell templates={everything} />}>
         <CatalogBrowser templates={everything} />
       </Suspense>
       <Footer />
