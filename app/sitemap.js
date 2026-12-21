@@ -3,6 +3,10 @@ import { SITE_URL } from "@/lib/config";
 
 // Qidiruv tizimlari saytni to'liq ko'rishi uchun ro'yxat.
 // Yangi sayt tasdiqlangach, o'zi qo'shiladi.
+// Ro'yxat qurilish paytida bir marta yasalib qolmasin — shablon
+// o'chirilsa, Google o'lik sahifalarga bormasligi kerak.
+export const revalidate = 600;
+
 export default async function sitemap() {
   const templates = await allTemplates();
 
