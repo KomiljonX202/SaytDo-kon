@@ -94,7 +94,7 @@ async function snapshot() {
   const totalSales = Object.values(stats).reduce((sum, v) => sum + (v.sales || 0), 0);
 
   // Katalogdagi hamma sayt — yashirilganlari ham
-  const catalog = (await allTemplates(null, { includeHidden: true })).map((t) => ({
+  const catalog = (await allTemplates(null, { includeHidden: true, includeDeleted: true })).map((t) => ({
     slug: t.slug,
     code: t.code || "",
     title: t.title,
