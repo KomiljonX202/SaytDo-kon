@@ -120,6 +120,14 @@ export default async function Home() {
   });
   const hero = templates[0];
 
+  // Faqat ichida shabloni bor yo'nalishlarni ko'rsatamiz.
+  // Admin saytlarni o'chirganda bo'sh kulrang qutilar qolib ketmasin —
+  // ro'yxat har safar o'zini o'zi to'ldiradi.
+  const liveCategories = categories
+    .filter((c) => (counts[c.slug] || 0) > 0)
+    .sort((a, b) => (counts[b.slug] || 0) - (counts[a.slug] || 0))
+    .slice(0, 4);
+
   return (
     <>
       <Intro />
@@ -217,7 +225,8 @@ export default async function Home() {
       {/* 4 — YOPISHQOQ SHOWCASE */}
       <Showcase items={featured} />
 
-      {/* 5 — YO'NALISHLAR */}
+      {/* 5 — YO'NALISHLAR (bitta ham shablon qolmasa, butunlay chiqmaydi) */}
+      {liveCategories.length > 0 && (
       <section className="mx-auto max-w-[1180px] px-6 py-24 sm:px-12">
         <Reveal>
           <h2 className="mb-3 text-[28px] font-semibold tracking-[-0.8px] sm:text-[36px] sm:tracking-[-1px]">Yo'nalishlar</h2>
@@ -227,7 +236,7 @@ export default async function Home() {
           </p>
         </Reveal>
         <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-          {categories.slice(0, 4).map((category, i) => {
+          {liveCategories.map((category, i) => {
             const sample = samples[category.slug] || null;
             return (
               <Reveal key={category.slug} delay={i * 110} from={i % 2 === 0 ? "left" : "right"}>
@@ -254,6 +263,7 @@ export default async function Home() {
           })}
         </div>
       </section>
+      )}
 
       {/* 6 — GORIZONTAL SKROLL */}
       <HScroll items={sliding} />
