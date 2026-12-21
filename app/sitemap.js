@@ -3,9 +3,14 @@ import { SITE_URL } from "@/lib/config";
 
 // Qidiruv tizimlari saytni to'liq ko'rishi uchun ro'yxat.
 // Yangi sayt tasdiqlangach, o'zi qo'shiladi.
-// Ro'yxat qurilish paytida bir marta yasalib qolmasin — shablon
-// o'chirilsa, Google o'lik sahifalarga bormasligi kerak.
-export const revalidate = 600;
+// Har safar jonli hisoblanadi.
+//
+// Nega keshlamaymiz: ro'yxat qurilish paytida yasalsa, o'sha paytda
+// ombordagi "o'chirilgan" belgilari hali o'qilmaydi va ro'yxatga
+// o'chirilgan shablonlar ham tushib qoladi. Sitemap'ni faqat qidiruv
+// robotlari so'raydi, shuning uchun har safar hisoblash arzon.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function sitemap() {
   const templates = await allTemplates();
