@@ -237,6 +237,34 @@ export default function AdminBoard() {
         </button>
         <button
           type="button"
+          onClick={async () => {
+            setSent("Skrinshotlar tekshirilyapti…");
+            const res = await fetch("/api/admin", {
+              cache: "no-store",
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-admin-key": key },
+              body: JSON.stringify({ action: "shots-check" }),
+            });
+            const d = await res.json();
+            if (!d.ok) {
+              setSent("Tekshirib bo'lmadi.");
+              return;
+            }
+            const muammo = (d.muammoli || []).map((r) => r.title).join(", ");
+            setSent(
+              d.takrorlangan && d.takrorlangan.length
+                ? `⚠️ ${d.xulosa}. Bir nechta shablonda bir xil rasm — kod tuzatilgandan keyin qayta tekshiring.`
+                : muammo
+                  ? `${d.yaxshi}/${d.jami} joyida. Rasmi olinmaganlar: ${muammo}`
+                  : `✅ ${d.yaxshi}/${d.jami} — hamma skrinshot joyida va har biri o'ziniki.`,
+            );
+          }}
+          className="rounded-xl border border-line bg-white px-4 py-2.5 text-[15px] font-medium transition-colors duration-200 hover:bg-wash"
+        >
+          🖼 Skrinshotlarni tekshir
+        </button>
+        <button
+          type="button"
           onClick={() => load(key)}
           className="rounded-xl border border-line bg-white px-4 py-2.5 text-[15px] font-medium transition-colors duration-200 hover:bg-wash"
         >

@@ -2,6 +2,8 @@
 // Maxfiy ma'lumot bermaydi. Har bir amalga qat'iy 3 soniya chegara —
 // funksiya o'zi qulab tushmasin.
 
+import { secret } from "@/lib/secrets";
+
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
@@ -18,7 +20,13 @@ async function step(label, fn) {
   return { label, ms: Date.now() - t0, ...(r.ok ? { natija: String(r.v) } : { xato: r.e }) };
 }
 
-export async function GET() {
+export async function GET(request) {
+  // Ochiq turmasin — ichki ma'lumot beradi. Faqat admin kaliti bilan.
+  const key = secret("ADMIN_KEY");
+  if (!key || request.headers.get("x-admin-key") !== key) {
+    return Response.json({ ok: false, reason: "wrong-key" }, { status: 401 });
+  }
+
   const steps = [];
   try {
     const { getStore } = await import("@netlify/blobs");

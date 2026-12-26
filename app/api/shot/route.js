@@ -1,4 +1,5 @@
 import { secret } from "@/lib/secrets";
+import { shotUrls } from "@/lib/shoturl";
 
 // Dasturchi Netlify havolasini yuborganda shu yo'l chaqiriladi.
 // Saytni ochib, uchta kadr oladi: kompyuter, ichki qism, telefon.
@@ -78,7 +79,7 @@ export async function POST(request) {
   // Rasmlar to'g'ridan-to'g'ri xizmatdan emas, o'z serverimiz orqali
   // beriladi (app/api/shot/img). Shunda kalit sahifa kodida ko'rinmaydi
   // va havolalar eskirmaydi.
-  const proxy = (v) => `/api/shot/img?u=${encodeURIComponent(url)}&v=${v}`;
+  const proxy = (v) => shotUrls(url)[v === "card" ? "card" : v];
 
   // Sayt haqiqatan ochiladimi — bir marta tekshirib ko'ramiz
   try {

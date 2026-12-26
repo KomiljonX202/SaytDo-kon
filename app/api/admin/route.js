@@ -16,6 +16,7 @@ import {
   setOverride,
   clearOverride,
   bumpSale,
+  importTemplate,
 } from "@/lib/store";
 import { hashPassword, tempPassword, authReady } from "@/lib/auth";
 import { normalizePhone } from "@/lib/phone";
@@ -248,6 +249,71 @@ export async function POST(request) {
   }
 
   // Hozirgi holatni Telegramga yuborish
+  // Skrinshotlarni tekshirish.
+  //
+  // Har bir shablonning rasmini o'z serverimizdan so'rab ko'ramiz va
+  // rost rasm kelyaptimi, hammasi boshqa-boshqami — shuni aytamiz.
+  // Avvalgi xatoda CDN hamma saytga bitta rasmni qaytargan edi; shu
+  // tekshiruv aynan o'shani ushlaydi.
+  // Zaxiradan shablonlarni qaytarish (bir nechtasini bir yo'la)
+  if (action === "template-import") {
+    const rows = Array.isArray(body.rows) ? body.rows : [];
+    if (!rows.length) return Response.json({ ok: false, reason: "bo'sh" }, { status: 400 });
+    const natija = [];
+    for (const row of rows) {
+      const r = await importTemplate(row);
+      natija.push({ slug: row.slug, ok: r.ok, reason: r.reason || null });
+    }
+    refresh();
+    return Response.json({ ok: true, natija, ...(await snapshot()) });
+  }
+
+  if (action === "shots-check") {
+    const origin = new URL(request.url).origin;
+    const list = await allTemplates(null, { includeHidden: true });
+    const rows = [];
+    const sizes = new Map();
+
+    for (const t of list) {
+      const src = t.card || t.wide;
+      if (!src) { rows.push({ slug: t.slug, title: t.title, holat: "rasm yo'q" }); continue; }
+      // Manzilni so'rovning o'zidan olamiz — sozlamaga bog'liq bo'lmaylik
+      const full = src.startsWith("http") ? src : origin + src;
+      try {
+        const res = await fetch(full, { cache: "no-store" });
+        const type = res.headers.get("content-type") || "";
+        const buf = await res.arrayBuffer();
+        const bytes = buf.byteLength;
+        const ok = res.ok && type.startsWith("image/") && !type.includes("svg");
+        rows.push({
+          slug: t.slug, title: t.title, bytes,
+          holat: ok ? "yaxshi" : (type.includes("svg") ? "olinmadi" : "xato " + res.status),
+        });
+        if (ok) sizes.set(bytes, (sizes.get(bytes) || 0) + 1);
+      } catch {
+        rows.push({ slug: t.slug, title: t.title, holat: "javob yo'q" });
+      }
+    }
+
+    // Bir xil o'lchamli rasmlar = bitta rasm hammasiga qaytyapti
+    const takror = [...sizes.entries()].filter(([, n]) => n > 1);
+    const yaxshi = rows.filter((r) => r.holat === "yaxshi").length;
+
+    return Response.json({
+      ok: true,
+      jami: rows.length,
+      yaxshi,
+      muammoli: rows.filter((r) => r.holat !== "yaxshi"),
+      takrorlangan: takror.map(([bytes, n]) => ({ bytes, nechta: n })),
+      xulosa: takror.length
+        ? "DIQQAT: bir nechta shablonga bitta rasm kelyapti"
+        : yaxshi === rows.length
+          ? "hammasi joyida"
+          : "ba'zi rasmlar olinmadi",
+      rows,
+    });
+  }
+
   if (action === "report") {
     const snap = await snapshot();
     const top = [...snap.catalog]
