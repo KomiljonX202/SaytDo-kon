@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AuthForm from "@/components/AuthForm";
 import { SESSION_COOKIE, readSession } from "@/lib/auth";
+import { getDeveloper } from "@/lib/store";
 import { SITE_NAME } from "@/lib/config";
 
 export const metadata = {
@@ -16,7 +17,10 @@ export const dynamic = "force-dynamic";
 
 export default async function Kirish() {
   const jar = await cookies();
-  if (readSession(jar.get(SESSION_COOKIE)?.value)) redirect("/dasturchi");
+  const session = readSession(jar.get(SESSION_COOKIE)?.value);
+  // Hisob o'chirilgan bo'lsa eski cookie bilan /dasturchi ga yubormaymiz —
+  // aks holda ikki sahifa bir-biriga cheksiz yo'naltiradi.
+  if (session && (await getDeveloper(session.login))) redirect("/dasturchi");
 
   return (
     <>

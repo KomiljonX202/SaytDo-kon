@@ -61,7 +61,7 @@ export async function POST(request) {
     Number(found?.price) || Number(String(price || "").replace(/\D/g, "")) || null;
 
   // Buyurtma avval yozib qo'yiladi — Telegram ishlamasa ham yo'qolmaydi
-  await addOrder({
+  const saved = await addOrder({
     code,
     slug,
     template,
@@ -89,6 +89,7 @@ export async function POST(request) {
     devPhone ? `📞 ${esc(formatPhone(devPhone))}` : null,
     devPhone ? `💬 ${esc(telegramPhoneLink(devPhone))}` : null,
     "",
+    saved ? null : "⚠️ Bu buyurtma panelga yozilmadi — kodini saqlab qo'ying.",
     "Mijoz hozir yozadi — xabari shu xabardan keyin keladi.",
   ]
     .filter((line) => line !== null)
@@ -96,5 +97,5 @@ export async function POST(request) {
 
   const sent = await sendTelegram(text);
 
-  return Response.json({ ok: true, code, notified: sent.ok });
+  return Response.json({ ok: true, code, saved, notified: sent.ok });
 }

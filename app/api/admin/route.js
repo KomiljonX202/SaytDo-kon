@@ -17,6 +17,7 @@ import {
   clearOverride,
   bumpSale,
   importTemplate,
+  addDeveloper,
 } from "@/lib/store";
 import { hashPassword, tempPassword, authReady } from "@/lib/auth";
 import { normalizePhone } from "@/lib/phone";
@@ -209,6 +210,21 @@ export async function POST(request) {
       return Response.json(result, { status: 400 });
     }
     return fresh({ password, phone });
+  }
+
+  // Zaxiradan dasturchini qaytarish. Parol hech kimga ko'rsatilmaydi —
+  // egasi keyin paneldan "yangi parol" tugmasi bilan beradi.
+  if (action === "developer-add") {
+    const phone = normalizePhone(body.phone);
+    const name = String(body.name || "").trim();
+    if (!phone || !name) {
+      return Response.json({ ok: false, reason: "missing" }, { status: 400 });
+    }
+    const result = await addDeveloper({ phone, name, passwordHash: hashPassword(tempPassword()) });
+    if (!result.ok) {
+      return Response.json(result, { status: 400 });
+    }
+    return fresh();
   }
 
   if (action === "remove-developer") {
