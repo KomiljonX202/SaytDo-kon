@@ -1,6 +1,7 @@
 import {
   listOrders,
   setOrderStatus,
+  removeOrders,
   getStats,
   listDevelopers,
   setDeveloperPassword,
@@ -84,13 +85,16 @@ async function snapshot() {
   // Har bir dasturchiga nechta shablon tegishli ekanini sanaymiz
   const templates = getTemplates();
   const approved = submissions.filter((t) => t.status === "ok");
-  const withCounts = developers.map((d) => ({
-    ...d,
-    templates: d.dev_key
-      ? templates.filter((t) => t.developer.key === d.dev_key).length +
-        approved.filter((t) => t.dev_key === d.dev_key).length
-      : 0,
-  }));
+  const withCounts = developers.map((d) => {
+    // Kalit biriktirilmagan dasturchining kaliti — "u" + telefon
+    const key = d.dev_key || `u${d.phone}`;
+    return {
+      ...d,
+      templates:
+        templates.filter((t) => t.developer.key === key).length +
+        approved.filter((t) => t.dev_key === key).length,
+    };
+  });
 
   const totalViews = Object.values(stats).reduce((sum, v) => sum + (v.views || 0), 0);
   const totalSales = Object.values(stats).reduce((sum, v) => sum + (v.sales || 0), 0);
@@ -425,6 +429,13 @@ export async function POST(request) {
   if (action === "template-restore") {
     const slug = String(body.slug || "").trim();
     const result = await setOverride(slug, { hidden: false, deleted: false });
+    if (!result.ok) return Response.json(result, { status: 400 });
+    return fresh();
+  }
+
+  // Keraksiz buyurtmalarni ro'yxatdan o'chirish
+  if (action === "order-remove") {
+    const result = await removeOrders(Array.isArray(body.codes) ? body.codes : []);
     if (!result.ok) return Response.json(result, { status: 400 });
     return fresh();
   }

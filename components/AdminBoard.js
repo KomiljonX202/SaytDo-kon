@@ -359,7 +359,7 @@ export default function AdminBoard() {
 
       {error && <p className="mb-5 text-[15px] text-bad-ink">{error}</p>}
 
-      <Orders orders={orders} busy={busy} mark={mark} />
+      <Orders orders={orders} busy={busy} mark={mark} act={act} />
 
       <p className="mt-6 max-w-[660px] text-[15px] leading-[1.6] text-muted">
         &laquo;Sotildi&raquo; bosilganda o'sha saytning sotuvi bittaga oshadi va
@@ -660,7 +660,22 @@ const FILTERS = [
   { k: "lost", t: "Sotilmadi" },
 ];
 
-function Orders({ orders, busy, mark }) {
+function Orders({ orders, busy, mark, act }) {
+  async function drop(o) {
+    const extra =
+      o.status === "paid"
+        ? "\n\nBu buyurtma \"Sotildi\" deb turibdi. Sotuv soni kamaymaydi. Sinov bo'lsa, avval \"Sotilmadi\" ni bosing."
+        : "";
+    if (!window.confirm(`${o.code} — ${o.template} o'chirilsinmi? Bu orqaga qaytmaydi.${extra}`)) return;
+    await act({ action: "order-remove", codes: [o.code] }, o.code);
+  }
+
+  async function dropLost() {
+    const codes = orders.filter((o) => o.status === "lost").map((o) => o.code);
+    if (!window.confirm(`"Sotilmadi" bo'lgan ${codes.length} ta buyurtma o'chirilsinmi? Bu orqaga qaytmaydi.`)) return;
+    await act({ action: "order-remove", codes }, "lost-all");
+  }
+
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
 
@@ -704,6 +719,17 @@ function Orders({ orders, busy, mark }) {
           placeholder="Kod, sayt ID, nom yoki telefon"
           className="min-w-0 grow basis-[240px] rounded-xl border border-line bg-white px-4 py-2.5 text-[15px] outline-none focus:border-muted"
         />
+
+        {counts.lost > 0 && (
+          <button
+            type="button"
+            disabled={busy === "lost-all"}
+            onClick={dropLost}
+            className="rounded-lg border border-line px-4 py-2.5 text-[14px] font-medium disabled:opacity-50"
+          >
+            🧹 Sotilmaganlarni tozalash
+          </button>
+        )}
       </div>
 
       {shown.length === 0 ? (
@@ -817,6 +843,14 @@ function Orders({ orders, busy, mark }) {
                     ↩︎ Kutishga qaytarish
                   </button>
                 )}
+                <button
+                  type="button"
+                  disabled={busy === o.code}
+                  onClick={() => drop(o)}
+                  className="rounded-lg border border-line px-4 py-2.5 text-[14px] font-medium text-[#9B2C2C] disabled:opacity-50"
+                >
+                  🗑 O'chirish
+                </button>
               </div>
             </div>
           ))}

@@ -12,6 +12,26 @@ import { useEffect } from "react";
 // Telefon va planshetga tegmaymiz — u yerda tizimning o'z inersiyasi bor
 // va u yaxshiroq.
 export default function SmoothScroll() {
+  // Shu sahifadagi bo'limga olib boradigan havolalar (#qanday).
+  // Manzilda o'sha # allaqachon turgan bo'lsa, Next.js qayta bosilganda
+  // sahifani surmaydi. Shuning uchun o'zimiz suramiz — telefonda ham.
+  useEffect(() => {
+    function onClick(e) {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest?.("a[href*='#']");
+      if (!a || a.target === "_blank") return;
+      const to = new URL(a.href, window.location.href);
+      if (to.origin !== window.location.origin || to.pathname !== window.location.pathname) return;
+      const el = document.getElementById(decodeURIComponent(to.hash.slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      if (to.hash !== window.location.hash) window.history.pushState(null, "", to.hash);
+      el.scrollIntoView();
+    }
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
   useEffect(() => {
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const slow = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
