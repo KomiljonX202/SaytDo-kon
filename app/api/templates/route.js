@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, readSession } from "@/lib/auth";
-import { addTemplate, getDeveloper, nextTemplateCode } from "@/lib/store";
+import { addTemplate, freeTitle, getDeveloper, nextTemplateCode } from "@/lib/store";
 import { templatesOfDeveloper } from "@/lib/catalog";
 import { categories, getTemplates, categoryName } from "@/lib/data";
 import { sendTelegram, esc } from "@/lib/telegram";
@@ -56,7 +56,7 @@ export async function POST(request) {
     return Response.json({ ok: false, reason: "bad-json" }, { status: 400 });
   }
 
-  const title = String(body.title || "").trim();
+  let title = String(body.title || "").trim();
   const url = String(body.url || "").trim();
   const category = String(body.category || "").trim();
   const note = String(body.note || "").trim().slice(0, 300);
@@ -84,6 +84,9 @@ export async function POST(request) {
 
   // Hisobga kalit biriktirilmagan bo'lsa, loginidan vaqtincha kalit beramiz
   const devKey = dev.dev_key || `u${dev.phone}`;
+
+  // Bir xil nomli saytlar aralashmasin
+  title = await freeTitle(title);
 
   const base = makeSlug(title) || `sayt-${Date.now().toString(36)}`;
   let slug = base;
@@ -138,7 +141,7 @@ export async function POST(request) {
           .join("\n"),
       );
 
-      return Response.json({ ok: true, slug, code, devKeyMissing: !dev.dev_key });
+      return Response.json({ ok: true, slug, title, code, devKeyMissing: !dev.dev_key });
     }
     if (result.reason !== "exists") {
       return Response.json(result, { status: 400 });

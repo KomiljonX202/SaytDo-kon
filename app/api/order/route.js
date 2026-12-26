@@ -38,13 +38,14 @@ export async function POST(request) {
 
   // Shablon kimniki ekanini topamiz — siz darhol dasturchi bilan
   // bog'lana olishingiz uchun
-  const found = slug ? await findTemplate(slug) : null;
+  // Ombor band bo'lsa ham buyurtma to'xtamasin
+  const found = slug ? await findTemplate(slug).catch(() => null) : null;
   const devKey = found?.developer?.key || "";
   let devName = found?.developer?.name || "";
   let devPhone = "";
 
   if (devKey) {
-    const accounts = await listDevelopers();
+    const accounts = await listDevelopers().catch(() => []);
     // Kaliti biriktirilmagan dasturchining vaqtinchalik kaliti
     // "u" + telefon ko'rinishida bo'ladi
     const account = accounts.find(
